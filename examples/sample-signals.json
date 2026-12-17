@@ -1,0 +1,15 @@
+[
+  {
+    "dataKind": "demo",
+    "source": "DEMO \u2014 fake example only",
+    "cat": "Macro",
+    "title": "DEMO ONLY \u2014 fake example signal, not real news",
+    "summary": "This file illustrates the JSON shape only. Nexus starts empty and displays real fetched data by default.",
+    "entities": [
+      "example"
+    ],
+    "assets": [
+      "EURUSD"
+    ]
+  }
+]

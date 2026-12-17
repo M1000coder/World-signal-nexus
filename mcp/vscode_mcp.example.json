@@ -1,0 +1,9 @@
+{
+  "servers": {
+    "world-signal-nexus": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["/ABSOLUTE/PATH/world-signal-nexus/mcp/server.js"]
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "world-signal-nexus",
+  "version": "6.0.0",
+  "description": "Free public world-signal intelligence dashboard: 100 connectors (49 browser-live, 51 guide including 4 server-guide), 133-entry catalogue, satellite search, local MCP server, analyst agents and investment information only \u2014 no orders, no automatic execution.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node tests/test_core.js && node tests/test_network_mock.js && node tests/smoke.js",
+    "mcp": "node mcp/server.js"
+  },
+  "bin": {
+    "world-signal-nexus-mcp": "mcp/server.js"
+  }
+}

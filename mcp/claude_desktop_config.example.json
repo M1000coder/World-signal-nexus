@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "world-signal-nexus": {
+      "command": "node",
+      "args": ["/ABSOLUTE/PATH/world-signal-nexus/mcp/server.js"]
+    }
+  }
+}

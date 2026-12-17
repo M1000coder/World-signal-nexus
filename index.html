@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>World Signal Nexus — free world intelligence, 100 connectors, 133-entry catalogue, consented media/lip-reading aid, real-data display, no orders</title><link rel="stylesheet" href="styles.css"></head><body>
+<header><div><h1>🌍 World Signal Nexus</h1><p>Connect the whole public world — transport, traffic, weather, space, earth, health, energy, cyber, markets, news, governments, science, culture, sport, air/water and disasters → normalize → graph → agents → investment information only. Nexus displays real fetched data and places no order: any investment decision and execution is manual and external. No personal advice, no insider data.</p></div><div class="badge">FREE • MIT • REAL DATA DISPLAY • NO ORDERS</div></header>
+<section class="bar"><button id="live">Fetch live public sources</button><button id="sim">DEMO fake signals (isolated)</button><button id="burst">DEMO burst 10,000 (isolated)</button><button id="clearDemo">Clear demo</button><input id="q" placeholder="Filter: BTC, Macro, Paris, earthquake…"><select id="cat"><option value="">All categories</option></select><button id="exportJson">Export JSON</button><button id="exportCsv">Export CSV</button></section>
+<section class="stats" id="stats"></section><section class="card wide" id="liveStatus"><b>Real data only by default.</b> Nothing is fetched or simulated on page load. Press <b>Fetch live public sources</b>; each connector card then shows live OK, live empty, blocked with the exact reason, or guide/server/key required. Demo signals stay in their separate fake-data section and never enter agents or investment information.</section><section class="card wide demo"><h2>DEMO ONLY — fake simulated signals (isolated)</h2><p class="muted">This offline demo is not news, not market data and not investment information. It is excluded from the real signal list, graph, agents, exports of real events and investment information.</p><div id="demoSignals">No demo loaded.</div></section>
+<main>
+<section class="card wide"><h2>World map (signals with coordinates)</h2><canvas id="map" width="1100" height="420"></canvas><p class="muted">Dot size = score. Free sources are minutes-to-days latent — not professional millisecond feeds.</p></section>
+<section class="card"><h2>Top signals</h2><div id="signals"></div></section>
+<section class="card"><h2>Entity graph</h2><canvas id="graph" width="520" height="420"></canvas><div id="graphList"></div></section>
+<section class="card"><h2>Analyst agents & skills</h2><div id="agents"></div><label>Optional free AI endpoint (OpenAI-compatible, your key in memory only)<input id="aiUrl" placeholder="http://localhost:11434/v1/chat/completions or OpenRouter"></label><label>Model<input id="aiModel" placeholder="llama3.1 / openrouter/free"></label><label>API key (memory only)<input id="aiKey" type="password"></label><button id="aiBtn">Ask AI to interpret top signals (sourced)</button><pre id="aiOut"></pre></section>
+<section class="card wide"><h2>🛰 Satellite imagery search — any place, date, clouds</h2>
+<p class="muted">Public catalogues: Copernicus Sentinel, NASA Earthdata CMR, USGS Landsat STAC, OpenAerialMap. Search is free; some downloads need a free account. Satellites are not live cameras: orbit, revisit, daylight, clouds and processing decide what exists.</p>
+<div class="satgrid">
+<label>Latitude<input id="satLat" type="number" step="any" value="48.85"></label>
+<label>Longitude<input id="satLon" type="number" step="any" value="2.35"></label>
+<label>Radius km<input id="satRadius" type="number" value="25" min="1" max="500"></label>
+<label>From<input id="satStart" type="date"></label>
+<label>To<input id="satEnd" type="date"></label>
+<label>Max clouds %<input id="satCloud" type="number" value="30" min="0" max="100"></label>
+<label>Image type<select id="satType"><option value="all">All catalogues</option><option value="optical">Optical (Sentinel-2/Landsat/NASA)</option><option value="radar">Radar Sentinel-1 (through clouds)</option><option value="landsat">Landsat only</option><option value="nasa">NASA collections</option><option value="aerial">Aerial/drone archive</option></select></label>
+</div>
+<button id="satGeo">📍 Use my location (consent)</button> <button id="satSearch">Search satellite catalogues</button> <button id="satWatch">Save watch / check new images</button> <button id="satExport">Export scenes JSON</button>
+<div id="satStatus" class="muted"></div><div id="satResults" class="grid"></div>
+<h3>Compare two dates</h3><div id="satCompare" class="muted">Tick “compare” on two scenes.</div>
+</section>
+<section class="card wide"><h2>🔌 Connect Claude / ChatGPT / Gemini / Muse / Copilot / Cursor (MCP)</h2>
+<p>Local zero-dependency MCP server: <code>node mcp/server.js</code>. Tools: <code>list_connectors</code>, <code>search_events</code>, <code>search_satellite</code>, <code>list_tool_catalog</code>, <code>media_lipreading_guide</code>, <code>connector_guide</code>, <code>investment_information</code>. Read-only public data; information only, no automatic execution and no order. Full step-by-step: <a href="docs/CONNECT_AI.md">docs/CONNECT_AI.md</a> · Satellite guide: <a href="docs/SATELLITES.md">docs/SATELLITES.md</a> · Catalogue: <a href="docs/CATALOG.md">docs/CATALOG.md</a> · Media/lip-reading: <a href="docs/MEDIA_LIPREADING.md">docs/MEDIA_LIPREADING.md</a></p>
+<pre>{"mcpServers":{"world-signal-nexus":{"command":"node","args":["/ABSOLUTE/PATH/world-signal-nexus/mcp/server.js"]}}}</pre>
+</section>
+<section class="card wide"><h2>🧭 Massive tool & source catalogue — 133 entries: GitHub projects, APIs, verification, media</h2>
+<p class="muted">Search Palantir-like dashboards, flight/ship/satellite/news/market tools, verification and lip-reading research. Every entry shows live/guide mode, licence and risk. AGPL projects are pattern-only and are not copied into this MIT repo.</p>
+<div class="satgrid"><label>Search catalogue<input id="toolQ" placeholder="flight, satellite, lip, cyber, AGPL…"></label><label>Domain<select id="toolDomain"><option value="">All domains</option></select></label><label>Mode<select id="toolMode"><option value="">Live + guide</option><option value="live">Live</option><option value="guide">Guide</option></select></label></div>
+<div id="toolCount" class="muted"></div><div id="toolCatalog" class="grid"></div></section>
+<section class="card wide"><h2>🎬 Consented media & lip-reading aid — experimental, no identification</h2>
+<p class="muted"><b>Consent and rights required.</b> Local video only, nothing uploaded by this page. No face identification, no biometric template, no surveillance of private people. Lip reading is uncertain: best public visual-only research still gets about 1 in 5 words wrong on clean frontal English benchmark video; French/profile/low-light/distance are worse. Use audio transcription or subtitles when accuracy matters.</p>
+<label><input id="mediaConsent" type="checkbox"> Speaker consent / lawful public-interest basis confirmed</label>
+<label><input id="mediaRights" type="checkbox"> I have rights to use this media</label>
+<label>Local video<input id="mediaFile" type="file" accept="video/*"></label>
+<video id="mediaVideo" controls playsinline style="width:100%;max-height:420px;background:#000;border-radius:12px"></video>
+<button id="mediaFrames">Extract mouth-area frame strip</button> <button id="mediaSpeech">Transcribe audio with browser speech (if available)</button>
+<canvas id="mediaCanvas" width="1100" height="220"></canvas>
+<div id="mediaStatus" class="muted">Mouth crop is a lower-centre guide crop, not identity recognition. For real landmarks, connect MediaPipe Face Landmarker locally (Apache-2.0).</div>
+<label>Subtitles SRT/VTT or transcript<textarea id="mediaText" rows="7" placeholder="Paste subtitles/transcript, or type what was said for alignment"></textarea></label>
+<button id="mediaAlign">Align subtitles/transcript to video</button> <button id="mediaExport">Export media analysis JSON</button>
+<div id="mediaSegments"></div>
+<label><input id="mediaValidated" type="checkbox"> I human-validated this transcript and uncertainty</label>
+<button id="mediaAddSignal">Add validated media signal to graph</button>
+<div id="mediaModels" class="grid"></div>
+</section>
+<section class="card wide"><h2>Timeline (signals/hour)</h2><div id="timeline"></div></section>
+<section class="card wide"><h2>Investment information — display only, you decide and act yourself</h2><p class="muted">Real events → sectors/assets with reasons, sources, freshness, confidence and risk. <b>Nexus places no order and executes nothing automatically — not even a paper trade.</b> If you want to invest, verify primary sources, decide yourself and execute manually outside Nexus. Never personalized advice.</p><button id="genProps">Show investment information from real signals</button><div id="proposals"></div></section>
+<section class="card"><h2>Real fetched prices</h2><div id="prices"></div><details><summary>Separate manual simulation (not default, no automatic execution)</summary><p class="muted">Optional learning simulation only. It uses only a real fetched price, never invents a market tick, and is disconnected from investment information. Nexus still places no order.</p><label>Asset<select id="asset"></select></label><label>Qty<input id="qty" type="number" value="0.1" step="any"></label><button id="buy">Manual simulated buy</button><button id="sell">Manual simulated sell</button><div id="portfolio"></div><h3>Manual simulation journal</h3><div id="journal"></div></details></section>
+<section class="card wide"><h2>Connector catalogue — 100 public connectors (49 browser-live + 51 guide, including 4 server-guide)</h2><p class="muted">Browser-live = the public page may fetch it; runtime status proves live OK / live empty / blocked. Server-guide = local MCP/server fetch only (no browser CORS or long-cache rule). Guide = free key, server/proxy, identification, delay or licence restriction. Re-check terms on official docs the day you use a source.</p><div class="satgrid"><label>Search connectors<input id="connQ" placeholder="train, flood, health, museum, F1, government…"></label><label>Category<select id="connCat"><option value="">All categories</option></select></label><label>Mode<select id="connMode"><option value="">Live + guide</option><option value="live">Browser-live</option><option value="server">Server-guide</option><option value="guide">Guide</option></select></label></div><div id="connCount" class="muted"></div><div id="connectors" class="grid"></div></section>
+</main>
+<footer>Verify primary sources. Markets can lose money. This app displays information only, never executes automatically and never places trades and never gives personalized investment advice.</footer>
+<script src="core.js"></script><script src="app.js"></script></body></html>
